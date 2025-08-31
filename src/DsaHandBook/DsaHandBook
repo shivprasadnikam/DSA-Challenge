@@ -1,0 +1,109 @@
+1)  Pascal’s Triangle
+	 Generate a triangular array where each number is the sum of the two numbers directly above it.
+		Input: Number of rows n.
+		Output: First n rows of Pascal’s triangle.
+		Key point: Use C(n, k) = C(n, k-1)   (n-k)/k or build row-by-row from previous row.
+
+2)  Rotate 2D Matrix by 90° (Clockwise)
+	 Rotate an n x n matrix in place by 90 degrees clockwise.
+		Steps:
+		Transpose the matrix (swap matrix[i][j] with matrix[j][i]).
+		Reverse each row.
+		Key point: In-place, O(1) extra space.
+
+3)  Longest Consecutive Sequence in an Array
+	 Find the length of the longest sequence of consecutive integers in an unsorted array.
+		Approach: Use a HashSet to store elements, then expand from each number only if it’s the start of a sequence (num-1 not in set).
+		Time complexity: O(n) average.
+
+4)  Print Matrix in Spiral Order
+	 Traverse an m x n matrix in a spiral (clockwise) pattern.
+		Steps:
+		Maintain four boundaries: top, bottom, left, right.
+		Traverse left → right, top → bottom, right → left, bottom → top.
+		Shrink boundaries after each pass until all elements are visited.
+		Time complexity: O(m × n).
+
+5)  Kadane’s Algorithm
+	 Find the maximum sum of a contiguous subarray.
+		Idea: Track currentSum and reset it to 0 if it becomes negative; keep updating maxSum.
+			Formula: currentSum = max(arr[i], currentSum + arr[i])
+					 maxSum = max(maxSum, currentSum)
+			Time complexity: O(n), space O(1).
+
+6)  Two Sum
+	 Find two numbers in an array that add up to a target value.
+		Approach: Use a HashMap to store visited numbers and their indices; for each element, check if target - num exists in the map.
+		Time complexity: O(n), space O(n).
+
+7)	Majority Element – I
+	 Find the element that appears more than ⌊n/2⌋ times in an array.
+		Approach: Boyer–Moore Voting Algorithm — keep a candidate and a count; increment if same element, decrement otherwise; final candidate is the majority.
+		Time complexity: O(n), space O(1).
+	Approach: Boyer–Moore Voting Algorithm
+	Goal: Find the element that appears more than ⌊n/2⌋ times (majority element).
+	Idea: Maintain one candidate and a counter.
+		Steps:
+			Initialize candidate = null, count = 0.
+			Traverse the array:
+			If count == 0 → set candidate = current element.
+			If current element == candidate → increment count.
+			Else → decrement count.
+			After one pass, candidate will hold the majority element.
+			Time Complexity: O(n)
+			Space Complexity: O(1)
+
+8)  Majority Element – II
+	 Find all elements in an array that appear more than ⌊n/3⌋ times.
+		Approach: Extended Boyer–Moore Voting Algorithm — maintain two candidates with counts, then verify in a second pass.
+		At most 2 elements can satisfy the condition.
+		Time complexity: O(n), space O(1).
+
+9)  Missing and Repeating Number
+      Missing and Repeating Number
+        Given an array of size `n` containing numbers `1…n` where one number is missing and one number is repeated, find both.
+
+            Approach 1 (Hashing):
+
+            Count frequency of each element using a HashMap/array.
+            The element with frequency 2 → Repeating.
+            The element with frequency 0 → Missing.
+            Time: O(n), Space: O(n).
+
+        Approach 2 (Maths):
+
+            Use formulas:
+
+              Sum of `1…n` = `n(n+1)/2`.
+              Sum of squares = `n(n+1)(2n+1)/6`.
+            Compare with actual array sum and square sum to derive missing & repeating.
+            Time: O(n), Space: O(1).
+
+        Approach 3 (XOR):
+
+            XOR all numbers `1…n` and all array elements → gives XOR of (missing ⊕ repeating).
+            Split into two groups using rightmost set bit → find missing and repeating.
+            Time: O(n), Space: O(1).
+
+10) Lower Bound
+    `  Lower Bound
+    Given a sorted array and a target `x`, the   lower bound   is the   first index   where the element is   greater than or equal to `x`  .
+
+        If x exists   → returns index of first occurrence of `x`.
+
+        If x doesn’t exist   → returns index where `x` can be inserted to keep array sorted.
+
+        Approach (Binary Search):
+
+        Keep `low = 0`, `high = n-1`, `ans = n`.
+        While `low <= high`:
+          mid = (low + high) / 2
+          If `arr[mid] >= x`, update `ans = mid`, move `high = mid - 1`.
+          Else move `low = mid + 1`.
+        Return `ans`.
+
+        Time complexity:   O(log n).`
+
+
+
+
