@@ -86,24 +86,76 @@
             Time: O(n), Space: O(1).
 
 10) Lower Bound
-    `  Lower Bound
     Given a sorted array and a target `x`, the   lower bound   is the   first index   where the element is   greater than or equal to `x`  .
-
         If x exists   → returns index of first occurrence of `x`.
-
         If x doesn’t exist   → returns index where `x` can be inserted to keep array sorted.
-
         Approach (Binary Search):
-
         Keep `low = 0`, `high = n-1`, `ans = n`.
         While `low <= high`:
           mid = (low + high) / 2
           If `arr[mid] >= x`, update `ans = mid`, move `high = mid - 1`.
           Else move `low = mid + 1`.
         Return `ans`.
-
         Time complexity:   O(log n).`
 
+11) Upper Bound
+	Given a sorted array and a target `x`, the upper bound is the first index where the element is strictly greater than `x`.
+	 If x exists multiple times → returns index just after the last occurrence of `x`.
+	 If x doesn’t exist → returns index where `x` can be inserted such that array remains sorted.
+	 If all elements ≤ x → returns `n` (array size).
+	 Approach (Binary Search):
+	   Initialize `low = 0`, `high = n-1`, `ans = n`.
+	   While `low <= high`:
+		 mid = (low + high) / 2
+		 If `arr[mid] > x`, update `ans = mid`, move `high = mid - 1`.
+		 Else move `low = mid + 1`.
+	   Return `ans`.
+	 Time complexity: O(log n).
 
+12) Search in Rotated Sorted Array II
+    Given a rotated sorted array (may contain duplicates) and a target, determine if the target exists.
+     Approach (Modified Binary Search):
+      1. Initialize `low = 0`, `high = n-1`.
+      2. While `low <= high`:
+          mid = (low + high) / 2
+          If `arr[mid] == target`, return true.
+          If `arr[low] == arr[mid] == arr[high]`, shrink search space: `low++`, `high--`.
+          Else if left half is sorted (`arr[low] <= arr[mid]`):
+
+            If `target` lies in `[arr[low], arr[mid]]`, move `high = mid - 1`.
+            Else `low = mid + 1`.
+          Else (right half is sorted):
+
+            If `target` lies in `[arr[mid], arr[high]]`, move `low = mid + 1`.
+            Else `high = mid - 1`.
+      3. Return false if not found.
+
+     Time complexity:
+       Average: O(log n).
+       Worst case (due to duplicates): O(n).
+
+13) Find Minimum in Rotated Sorted Array
+    Given a rotated sorted array (no duplicates), find the minimum element.
+     Approach (Binary Search):
+      1. Initialize `low = 0`, `high = n-1`.
+      2. While `low < high`:
+          mid = (low + high) / 2
+          If `arr[mid] > arr[high]` → minimum lies in right half → `low = mid + 1`.
+          Else → minimum lies in left half (including mid) → `high = mid`.
+      3. Return `arr[low]` (or `arr[high]`).
+     Time complexity: O(log n).
+     Space complexity: O(1).
+    👉 If duplicates are allowed, need to handle `arr[mid] == arr[high]` by doing `high--`.
+
+14) Find the smallest divisor
+    Given an array `nums` and an integer `threshold`, find the smallest integer divisor such that the sum of `ceil(nums[i] / divisor)` for all elements is ≤ `threshold`.
+     Approach (Binary Search on Answer):
+      1. Search space = `[1, max(nums)]`.
+      2. For a mid divisor, compute sum = Σ ⌈nums\[i] / mid⌉.
+      3. If sum ≤ threshold → valid, try smaller divisor (`high = mid - 1`).
+      4. Else → need larger divisor (`low = mid + 1`).
+      5. Final answer = `low`.
+     Time complexity: O(n · log(max(nums))).
+     Space complexity: O(1).
 
 
