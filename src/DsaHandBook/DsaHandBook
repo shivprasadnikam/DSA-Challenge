@@ -158,4 +158,42 @@
      Time complexity: O(n · log(max(nums))).
      Space complexity: O(1).
 
+15) Find Row with Maximum 1’s
+    Given a binary matrix where each row is sorted, find the row with the maximum number of 1’s.
+    Approach:
+    Start from top-right corner and move left when you see 1, down when you see 0.
+    Track row index with max 1’s.
+    Time complexity: O(n + m).
 
+16) Search in a 2D Matrix (LeetCode 74)
+    Matrix with each row sorted and first element of row > last element of previous row.
+    Approach:
+    Treat matrix as a 1D sorted array of size n×m.
+    Apply binary search using index conversion (row = mid/m, col = mid%m).
+    Time complexity: O(log(n·m)).
+
+17) Search in 2D Matrix – II (LeetCode 240)
+    Matrix with each row and column sorted in ascending order.
+    Approach:
+    Start from top-right corner.
+    If element == target → return true.
+    If element > target → move left.
+    If element < target → move down.
+    Time complexity: O(n + m).
+
+18) Find Peak Element
+    Find an index i such that arr[i] >= arr[i-1] and arr[i] >= arr[i+1].
+    Approach (Binary Search):
+    mid = (low + high)/2.
+    If arr[mid] < arr[mid+1] → peak lies right.
+    Else → peak lies left (including mid).
+    Continue until low == high.
+    Time complexity: O(log n).
+
+19) Matrix Median
+    Given a row-wise sorted matrix, find the median.
+    Approach (Binary Search on Value):
+    Search space: [min_element … max_element].
+    For each mid, count elements ≤ mid in all rows using upper_bound.
+    If count ≤ (n·m)/2 → move right, else move left.
+    Time complexity: O(n log(max-min) · log(m)).
